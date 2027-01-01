@@ -12,6 +12,7 @@ code {
 html,
 body {
   overflow-x: hidden;
+  background-color: #000;
 }
 h1,
 h2,
@@ -41,5 +42,6 @@ p {
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #000;
   }
 }

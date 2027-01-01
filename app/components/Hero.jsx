@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import Lenis from "@studio-freight/lenis";
 
-const Hero = () => {
+const Hero = ({ onReady }) => {
   const heroRef = useRef(null);
   const scrollY = useRef(0);
   const scrollToSection = () => {
@@ -57,7 +57,7 @@ const Hero = () => {
   return (
     <motion.section
       ref={heroRef}
-      className="relative h-screen w-full pt-24"
+      className="relative h-screen w-full bg-black pt-24"
       style={{
         y: contentY, // Move content downward on scroll
       }}
@@ -74,7 +74,10 @@ const Hero = () => {
           src="/pexelsbg3.jpg"
           fill
           alt="Dyvos"
+          priority
           className="w-full h-full object-cover"
+          onLoad={() => onReady?.()}
+          onError={() => onReady?.()}
         />
       </motion.div>
 

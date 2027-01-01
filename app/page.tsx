@@ -11,20 +11,24 @@ import Footer from "./components/Footer";
 import Loading from "./loading";
 
 export default function Home() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [minTimeDone, setMinTimeDone] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowSplash(false), 2600);
-    return () => clearTimeout(timer);
+    const timer = setTimeout(() => setMinTimeDone(true), 2600);
+    const fallback = setTimeout(() => setHeroReady(true), 8000);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(fallback);
+    };
   }, []);
 
-  if (showSplash) {
-    return <Loading />;
-  }
+  const showSplash = !minTimeDone || !heroReady;
 
   return (
     <>
-      <Hero />
+      {showSplash ? <Loading /> : null}
+      <Hero onReady={() => setHeroReady(true)} />
       <Section />
       <Section2 />
       <Section3 />

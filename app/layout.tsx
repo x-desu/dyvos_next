@@ -32,8 +32,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${montserrat.variable} ${lora.variable} antialiased `}>
+    <html lang="en" className="bg-black">
+      <body
+        className={`${montserrat.variable} ${lora.variable} bg-black antialiased `}
+      >
         <SmoothScroll>
           <Navbar />
           {children}
