@@ -52,7 +52,7 @@
 
 .split-frame__title {
   margin: 0;
-  max-width: 22ch;
+  max-width: 18ch;
   font-family: var(--font-lora), serif;
   font-size: clamp(1.75rem, 7.2vw, 2.25rem);
   font-weight: 400;
@@ -150,8 +150,8 @@
   right: 10px;
   bottom: 10px;
   z-index: 2;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid oklch(1 0 0 / 0.28);
   border-radius: 2px;
   background: oklch(0.12 0.01 80 / 0.78);
@@ -199,7 +199,7 @@
   }
 
   .split-frame__title {
-    max-width: 16.5ch;
+    max-width: 14ch;
     font-size: clamp(2.25rem, 3.1vw, 3.15rem);
     line-height: 1.22;
   }
@@ -228,7 +228,7 @@
   }
 
   .split-frame__title {
-    max-width: 17ch;
+    max-width: 13.5ch;
     font-size: clamp(2.6rem, 3.15vw, 3.35rem);
   }
 }

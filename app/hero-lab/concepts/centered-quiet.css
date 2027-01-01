@@ -88,7 +88,7 @@
   max-width: 100%;
   color: var(--cq-paper);
   font-family: var(--font-lora), serif;
-  font-size: clamp(1.875rem, 1.15rem + 2.4vw, 3.5rem);
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.85rem);
   font-weight: 400;
   letter-spacing: -0.018em;
   line-height: 1.28;
@@ -132,6 +132,27 @@
   background: transparent;
   border-color: var(--cq-line);
   color: var(--cq-paper);
+}
+
+.centered-quiet__pause {
+  appearance: none;
+  margin: 0.7rem 0 0;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--cq-mist);
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.centered-quiet__pause:focus-visible {
+  outline: 2px solid var(--cq-paper);
+  outline-offset: 3px;
 }
 
 .centered-quiet__btn:focus-visible {

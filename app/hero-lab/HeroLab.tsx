@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import BottomRail from "./concepts/BottomRail";
 import CenteredQuiet from "./concepts/CenteredQuiet";
+import ExitOpening from "./concepts/ExitOpening";
 import LivingCorridor from "./concepts/LivingCorridor";
 import SplitFrame from "./concepts/SplitFrame";
 import TypeStage from "./concepts/TypeStage";
@@ -11,28 +12,33 @@ import "./hero-lab.css";
 const CONCEPTS = [
   {
     id: "living",
-    name: "Living corridor",
-    note: "The current photograph, moving as a slow endless loop, with the original left-aligned copy.",
+    name: "Care systems",
+    note: "Left aligned. Care systems, built to be used.",
   },
   {
     id: "centered",
-    name: "Centered quiet",
-    note: "A centered serif headline over the moving corridor, with the two actions underneath.",
+    name: "Less friction",
+    note: "Centered. Healthcare work, with less friction.",
   },
   {
     id: "split",
-    name: "Split frame",
-    note: "Copy on the left, the corridor held in a tall frame on the right.",
+    name: "Clinic software",
+    note: "Split frame. Software for the people running the clinic.",
   },
   {
     id: "type",
-    name: "Type stage",
-    note: "Large type leads, and the photograph sits in a window beside the words.",
+    name: "The report",
+    note: "Large type. The record, then the report.",
   },
   {
     id: "rail",
-    name: "Bottom rail",
-    note: "The corridor fills the screen. The sentence and actions sit on a rail at the bottom.",
+    name: "The shift",
+    note: "Bottom rail. The system behind the shift.",
+  },
+  {
+    id: "opening",
+    name: "The work",
+    note: "Low on the photograph. Built for the people already doing the work.",
   },
 ] as const;
 
@@ -60,6 +66,7 @@ export default function HeroLab() {
         {concept === "split" ? <SplitFrame /> : null}
         {concept === "type" ? <TypeStage /> : null}
         {concept === "rail" ? <BottomRail /> : null}
+        {concept === "opening" ? <ExitOpening /> : null}
       </div>
 
       <div className="hero-lab__dock" role="tablist" aria-label="Hero concepts">

@@ -28,6 +28,7 @@ export default function SplitFrame() {
   const [loopFailed, setLoopFailed] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,10 +59,8 @@ export default function SplitFrame() {
       aria-labelledby="split-frame-title"
     >
       <div className="split-frame__copy">
-        <p className="split-frame__kicker">Welcome to Dyvos</p>
         <h1 className="split-frame__title" id="split-frame-title">
-          We are a creative group of people who design influential brands and
-          digital experiences.
+          Software for the people running the clinic.
         </h1>
         <div className="split-frame__actions">
           <button
@@ -84,7 +83,7 @@ export default function SplitFrame() {
       <div className="split-frame__media">
         <div className="split-frame__frame">
           <Image
-            src="/pexelsbg3.jpg"
+            src="/hero-loop-poster.jpg"
             alt="A dark concrete corridor receding toward a distant opening"
             fill
             priority
@@ -96,20 +95,20 @@ export default function SplitFrame() {
               ref={videoRef}
               className="split-frame__loop"
               src="/hero-loop.mp4"
-              poster="/pexelsbg3.jpg"
+              poster="/hero-loop-poster.jpg"
               muted
-              loop
               playsInline
               preload="metadata"
               aria-hidden="true"
               onLoadedData={() => setLoopReady(true)}
+              onEnded={() => setFinished(true)}
               onError={() => {
                 setLoopFailed(true);
                 setLoopReady(false);
               }}
             />
           ) : null}
-          {showLoop ? (
+          {showLoop && !finished ? (
             <button
               type="button"
               className="split-frame__motion"

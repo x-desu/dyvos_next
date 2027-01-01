@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./living-corridor.css";
 
-const STILL = "/pexelsbg3.jpg";
+const STILL = "/hero-loop-poster.jpg";
 const LOOP = "/hero-loop.mp4";
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -17,6 +17,7 @@ export default function LivingCorridor() {
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
     const media = window.matchMedia(REDUCE_QUERY);
@@ -58,7 +59,7 @@ export default function LivingCorridor() {
   }, [motionOk, videoFailed, paused, videoReady]);
 
   const showVideo = motionOk && !videoFailed;
-  const showPause = showVideo && videoReady;
+  const showPause = showVideo && videoReady && !finished;
 
   return (
     <section className="living-corridor" aria-labelledby="living-corridor-title">
@@ -67,8 +68,8 @@ export default function LivingCorridor() {
           className="living-corridor__still"
           src={STILL}
           alt=""
-          width={3180}
-          height={3976}
+          width={1920}
+          height={1080}
           decoding="async"
         />
         {showVideo ? (
@@ -81,11 +82,14 @@ export default function LivingCorridor() {
             }
             poster={STILL}
             muted
-            loop
             playsInline
             autoPlay
             preload="auto"
-            onPlaying={() => setVideoReady(true)}
+            onPlaying={() => {
+              setVideoReady(true);
+              setFinished(false);
+            }}
+            onEnded={() => setFinished(true)}
             onError={() => {
               setVideoFailed(true);
               setVideoReady(false);
@@ -98,11 +102,12 @@ export default function LivingCorridor() {
       </div>
 
       <div className="living-corridor__copy">
-        <p className="living-corridor__kicker">Welcome to Dyvos</p>
         <h1 id="living-corridor-title" className="living-corridor__title">
-          We are a creative group of people who design influential brands and
-          digital experiences.
+          Care systems, built to be used.
         </h1>
+        <p className="living-corridor__lede">
+          Records, reporting, and the work around them.
+        </p>
         <div className="living-corridor__actions">
           <button
             type="button"

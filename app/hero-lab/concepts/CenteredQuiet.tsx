@@ -4,8 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./centered-quiet.css";
 
-const HEADLINE =
-  "We are a creative group of people who design influential brands and digital experiences.";
+const HEADLINE = "Healthcare work, with less friction.";
 
 const HEADLINE_WORDS = HEADLINE.split(" ");
 
@@ -21,6 +20,8 @@ function scrollToSection(sectionId: string) {
 export default function CenteredQuiet() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [loopOn, setLoopOn] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,14 +34,18 @@ export default function CenteredQuiet() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !loopOn) return;
+    if (paused) {
+      video.pause();
+      return;
+    }
     void video.play().catch(() => setLoopOn(false));
-  }, [loopOn]);
+  }, [loopOn, paused]);
 
   return (
     <section className="centered-quiet" aria-labelledby="centered-quiet-heading">
       <div className="centered-quiet__media" aria-hidden="true">
         <Image
-          src="/pexelsbg3.jpg"
+          src="/hero-loop-poster.jpg"
           alt=""
           fill
           priority
@@ -53,10 +58,10 @@ export default function CenteredQuiet() {
             className="centered-quiet__loop"
             poster="/hero-loop-poster.jpg"
             muted
-            loop
             playsInline
             preload="metadata"
             onError={() => setLoopOn(false)}
+            onEnded={() => setFinished(true)}
           >
             <source src="/hero-loop.mp4" type="video/mp4" />
           </video>
@@ -65,7 +70,6 @@ export default function CenteredQuiet() {
       </div>
 
       <div className="centered-quiet__frame">
-        <p className="centered-quiet__kicker">Welcome to Dyvos</p>
         <h1 id="centered-quiet-heading" className="centered-quiet__title">
           {HEADLINE_WORDS.map((word, index) => (
             <span key={`${word}-${index}`}>
@@ -95,6 +99,16 @@ export default function CenteredQuiet() {
             More about us
           </button>
         </div>
+        {loopOn && !finished ? (
+          <button
+            type="button"
+            className="centered-quiet__pause"
+            onClick={() => setPaused((value) => !value)}
+            aria-pressed={paused}
+          >
+            {paused ? "Continue the approach" : "Pause the approach"}
+          </button>
+        ) : null}
       </div>
     </section>
   );

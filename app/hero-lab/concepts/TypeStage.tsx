@@ -4,8 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import "./type-stage.css";
 
-const HEADLINE =
-  "We are a creative group of people who design influential brands and digital experiences.";
+const HEADLINE = "The record, then the report.";
 
 const HEADLINE_WORDS = HEADLINE.split(" ");
 
@@ -24,6 +23,7 @@ export default function TypeStage() {
   const [live, setLive] = useState(false);
   const [loopReady, setLoopReady] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [finished, setFinished] = useState(false);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function TypeStage() {
         <figure className="type-stage__window">
           <div className="type-stage__aperture">
             <Image
-              src="/pexelsbg3.jpg"
+              src="/hero-loop-poster.jpg"
               alt="A long, dark corridor receding toward a distant opening"
               fill
               priority
@@ -138,17 +138,17 @@ export default function TypeStage() {
                 ref={videoRef}
                 className="type-stage__loop is-on"
                 muted
-                loop
                 playsInline
                 preload="metadata"
-                poster="/pexelsbg3.jpg"
+                poster="/hero-loop-poster.jpg"
                 aria-hidden="true"
+                onEnded={() => setFinished(true)}
               >
                 <source src="/hero-loop.mp4" type="video/mp4" />
               </video>
             ) : null}
           </div>
-          {showLoop ? (
+          {showLoop && !finished ? (
             <button
               type="button"
               className="type-stage__pause"
