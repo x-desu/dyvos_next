@@ -37,6 +37,10 @@ p {
 }
 
 .splash-logo {
+  display: block;
+  width: min(56vw, 300px);
+  height: auto;
+  aspect-ratio: 612 / 348;
   opacity: 0;
 }
 

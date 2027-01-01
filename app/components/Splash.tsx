@@ -83,16 +83,16 @@ export default function Splash({
         <img
           src="/splash-logo.png"
           alt="Dyvos"
-          width={1280}
-          height={720}
-          className="splash-logo is-ready h-auto w-[min(92vw,880px)]"
+          width={612}
+          height={348}
+          className="splash-logo is-ready"
         />
       ) : (
         <video
           ref={videoRef}
-          className={`splash-logo h-auto w-[min(92vw,880px)] ${ready ? "is-ready" : ""}`}
-          width={1280}
-          height={720}
+          className={`splash-logo ${ready ? "is-ready" : ""}`}
+          width={612}
+          height={348}
           autoPlay
           muted
           playsInline
