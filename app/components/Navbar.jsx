@@ -52,6 +52,7 @@ const Navbar = () => {
   const router = useRouter();
   const pathname = usePathname();
   const [targetSection, setTargetSection] = useState(null);
+  const hideOnLab = pathname?.startsWith("/nav-lab");
 
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
@@ -112,9 +113,12 @@ const Navbar = () => {
       }
     });
 
+    if (!drawerCheckbox) return;
     drawerCheckbox.addEventListener("change", handleChange);
     return () => drawerCheckbox.removeEventListener("change", handleChange);
   }, []);
+
+  if (hideOnLab) return null;
 
   return (
     <div className="drawer drawer-end py-4 px-8 sticky top-0 z-[1000] nav">
