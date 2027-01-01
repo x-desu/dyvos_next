@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} ${lora.variable} bg-[#f4f7f8] text-[#102028] antialiased`}>
+      <body className={`${montserrat.variable} ${lora.variable} antialiased `}>
         <SmoothScroll>
           <Navbar />
           {children}

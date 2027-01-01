@@ -1,47 +1,77 @@
-const focuses = [
-  {
-    title: "Clinical clarity",
-    body: "Tools that help teams see the right information at the moment a decision is made.",
-  },
-  {
-    title: "Secure records",
-    body: "Content and reporting systems built around healthcare data, access, and audit needs.",
-  },
-  {
-    title: "Practical rollout",
-    body: "Software and training that staff can adopt without slowing the work of care.",
-  },
-];
+"use client";
+
+import AnimateNum from "@/app/components/AnimateNum";
+import { useScroll, useTransform } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
 
 const Section = () => {
+  const snapRef = useRef();
+  const componentRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: componentRef,
+    offset: ["start end", "center center"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [-100, 0], { clamp: false });
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
   return (
-    <section className="bg-[#f4f7f8] px-5 py-20 text-[#102028] sm:px-8 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div>
-          <p className="text-sm font-medium text-[#0e6e82]">Who we are</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-            A new studio for healthcare software.
-          </h2>
+    <motion.div
+      ref={componentRef}
+      style={{ y, opacity }}
+      className="bg-[#1e465f]  p-8 flex flex-col items-center justify-center relative z-20 py-28 h-full"
+    >
+      <h3 className="font-bold text-black tracking-widest">HELLO THERE</h3>
+      <h1 className="font-semibold text-5xl  text-white py-4">We Are Dyvos</h1>
+      <hr className="w-96 h-[1px]  my-4 bg-gray-100 border-0 rounded-sm md:my-10 dark:bg-gray-700" />
+      <p className="max-h-64  my-8 lg:text-3xl lg:max-w-7xl line-clamp-6 tracking-wide leading-relaxed text-xl text-center text-black font-lora max-w-6xl">
+        At DYVOS, we provide AI-driven solutions that enhance efficiency, secure
+        data, and streamline operations. Our intelligent CMS platforms,
+        reporting tools, and collaboration systems empower healthcare
+        professionals to optimize workflows and improve outcomes. As a new
+        company, we bring fresh ideas and cutting-edge technology to
+        revolutionize healthcare, ensuring smarter, more effective solutions for
+        the future.
+      </p>
+
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-8 justify-center items-center ">
+          {/*
+          <div className="flex flex-col gap-4  items-center justify-center tracking-wider ">
+            <h1 className="text-5xl sm:text-7xl text-center font-bold text-white">
+              <AnimateNum value={127} />
+            </h1>
+            <p className="text-black  font-semibold">Awards Received</p>
+          </div> */}
+          {/* <hr className="w-[1px] h-36 mx-auto my-4 bg-gray-100 border-0 rounded-sm md:my-10 dark:bg-gray-700" /> */}
+          <div className="flex flex-col gap-4 items-center justify-center  tracking-wider ">
+            <h1 className="text-5xl sm:text-7xl text-center font-bold text-white w-40">
+              <AnimateNum value={109} />
+            </h1>
+            <p className="text-black font-semibold">Projects Done</p>
+          </div>
         </div>
-        <div>
-          <p className="max-w-2xl text-lg leading-8 text-[#3a5058]">
-            Dyvos builds AI-driven systems that help healthcare organizations
-            work with less friction. Our platforms cover content, reporting, and
-            collaboration, so clinical and operations teams can spend more time
-            on the work that needs a person.
-          </p>
-          <div className="mt-10 grid gap-8 sm:grid-cols-3">
-            {focuses.map((item) => (
-              <div key={item.title}>
-                <h3 className="text-base font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#3a5058]">{item.body}</p>
-              </div>
-            ))}
+
+        {/* <hr className="w-64 h-[1px] mx-auto my-4 bg-gray-100 border-0 rounded-sm md:my-10 dark:bg-gray-700" /> */}
+        <div className="flex  gap-8 justify-center items-center ">
+          <div className="flex flex-col gap-4 items-center justify-center  tracking-wider ">
+            <h1 className="text-5xl sm:text-7xl text-center font-bold text-white">
+              <AnimateNum value={1505} />
+            </h1>
+            <p className="text-black font-semibold">Cups of Coffee</p>
+          </div>
+          <hr className="w-[1px] h-36 mx-auto my-4 bg-gray-100 border-0 rounded-sm md:my-10 dark:bg-gray-700" />
+          <div className="flex flex-col gap-4 items-center justify-center tracking-wider ">
+            <h1 className="text-5xl sm:text-7xl text-center font-bold text-white  w-40">
+              {" "}
+              <AnimateNum value={102} />
+            </h1>
+            <p className="text-black font-semibold">Happy Clients</p>
           </div>
         </div>
       </div>
-    </section>
+    </motion.div>
   );
 };
-
 export default Section;

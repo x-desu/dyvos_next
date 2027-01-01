@@ -1,55 +1,114 @@
 "use client";
-
+import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import Lenis from "@studio-freight/lenis";
 
 const Hero = () => {
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const heroRef = useRef(null);
+  const scrollY = useRef(0);
+  const scrollToSection = () => {
+    document
+      .getElementById("target-project")
+      ?.scrollIntoView({ behavior: "smooth" });
   };
+  const scrollToSection2 = () => {
+    document
+      .getElementById("target-about")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
+  // 1. Set up Lenis smooth scroll
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.1,
+      smoothWheel: true,
+    });
+
+    const handleScroll = ({ scroll }) => {
+      scrollY.current = scroll;
+    };
+
+    lenis.on("scroll", handleScroll);
+
+    const resetScroll = () => {
+      lenis.scrollTo(0); // Scroll to the top on load
+    };
+
+    resetScroll(); // Call it immediately after lenis setup
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+    return () => lenis.destroy();
+  }, []);
+
+  // 2. Create parallax effects using Lenis scroll position
+  const backgroundY = useTransform(
+    () => scrollY.current * 0.3 // Background moves at 30% scroll speed
+  );
+
+  const contentY = useTransform(
+    () => scrollY.current * 0.1 // Content moves at 10% scroll speed
+  );
 
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen items-end overflow-hidden bg-[#07151c] pt-24 text-white"
+    <motion.section
+      ref={heroRef}
+      className="relative h-screen w-full pt-24"
+      style={{
+        y: contentY, // Move content downward on scroll
+      }}
     >
-      <Image
-        src="/pexelsbg3.jpg"
-        fill
-        priority
-        alt=""
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-[#07151c]/70" />
+      {/* Parallax Background Image */}
+      <motion.div
+        className="absolute inset-0 w-full h-full"
+        style={{
+          y: backgroundY,
+          scale: 1.1, // Compensate for movement
+        }}
+      >
+        <Image
+          src="/pexelsbg3.jpg"
+          fill
+          alt="Dyvos"
+          className="w-full h-full object-cover"
+        />
+      </motion.div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <p className="text-sm font-medium text-[#d7e6ea]">
-          Dyvostech Consulting
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-          AI software for healthcare teams who need clearer operations.
+      {/* Content */}
+      <div
+        className="relative flex flex-col px-8 sm:px-24 h-full justify-center items-start text-gray-200 z-10 "
+        id="hero"
+      >
+        <h1 className="tracking-widest text-base sm:text-lg py-4 px-1">
+          WELCOME TO DYVOS
         </h1>
-        <p className="mt-6 max-w-xl text-base leading-7 text-[#d7e6ea] sm:text-lg">
-          We design diagnosis support, clinical content systems, reporting, and
-          workflow tools that fit the way care teams already work.
+        <p className="font-medium text-3xl md:text-5xl lg:text-6xl leading-snug lg:leading-normal lg:tracking-wider max-w-xs sm:max-w-2xl lg:max-w-4xl">
+          We are a creative group of people who design influential brands and
+          digital experiences.
         </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <div className="flex gap-8 mt-24">
           <button
-            type="button"
-            onClick={() => scrollToSection("target-project")}
-            className="min-h-11 bg-white px-5 py-3 text-sm font-semibold text-[#07151c]"
+            onClick={scrollToSection}
+            className="px-3 py-1.5 sm:px-6 sm:py-2 text-base border-2 tracking-wide font-medium border-white hover:bg-white hover:text-black cursor-pointer"
           >
-            Start a project
+            START A PROJECT
           </button>
           <button
-            type="button"
-            onClick={() => scrollToSection("target-about")}
-            className="min-h-11 border border-white px-5 py-3 text-sm font-semibold text-white"
+            onClick={scrollToSection2}
+            className="px-3 py-1.5 sm:px-6 sm:py-2 text-base border-2 tracking-wide font-medium border-white hover:bg-white hover:text-black"
           >
-            See what we build
+            MORE ABOUT US
           </button>
         </div>
       </div>
-    </section>
+
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/40 opacity-60 pointer-events-none" />
+    </motion.section>
   );
 };
 

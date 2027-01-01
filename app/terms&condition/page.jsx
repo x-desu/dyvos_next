@@ -12,7 +12,7 @@ const TermsAndConditions = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-base-200 pb-16 pt-24 relative overflow-hidden">
+      <div className="min-h-screen bg-base-200 py-16 relative overflow-hidden">
         <motion.div
           initial="hidden"
           animate="visible"
