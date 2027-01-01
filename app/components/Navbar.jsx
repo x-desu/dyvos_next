@@ -1,269 +1,227 @@
 "use client";
-import { Menu, X } from "lucide-react";
-import { SocialIcon } from "react-social-icons";
+
 import Image from "next/image";
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import "./navbar.css";
 
-const sidebarItemVariants = {
-  hidden: { opacity: 0, x: 100 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      type: "spring",
-      ease: ["easeIn", "easeOut"],
-      duration: 2,
-      bounce: 1,
-      delay: 0.3,
-      velocity: 0.5,
-      mass: 1.2,
-      stiffness: 60,
-      visualDuration: 1,
-      when: "beforeChildren",
-      staggerChildren: 0.5,
-    },
-  },
-};
-const sidebarItemInsideVariants = {
-  hidden: { opacity: 0, x: 200 },
-  visible: (i) => ({
-    opacity: 1,
-    x: 0,
-    transition: {
-      type: "spring",
-      ease: ["easeIn", "easeOut"],
-      duration: 1,
-      bounce: 1,
-      velocity: 0.5,
-      delay: i * 0.2,
-      mass: 1.2,
-      stiffness: 60,
-      visualDuration: 0.5,
-      damping: 12,
-    },
-  }),
+const NAV_ITEMS = [
+  { name: "Home", sectionId: "hero" },
+  { name: "About", href: "/about" },
+  { name: "Services", sectionId: "target-about" },
+  { name: "Works", sectionId: "works" },
+  { name: "Clients", sectionId: "clients" },
+  { name: "Contact", sectionId: "target-project" },
+];
+
+const LEFT = NAV_ITEMS.slice(0, 3);
+const RIGHT = NAV_ITEMS.slice(3);
+
+const SECTION_FOR = {
+  Home: "hero",
+  Services: "target-about",
+  Works: "works",
+  Clients: "clients",
+  Contact: "target-project",
 };
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (!section) return;
+  const offset = sectionId === "hero" ? 0 : 72;
+  const position = section.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, position), behavior: "smooth" });
+}
+
+function PillRail({ items, active, side }) {
+  const listRef = useRef(null);
+  const [hover, setHover] = useState(null);
+  const [capsule, setCapsule] = useState({ left: 0, width: 0, on: false });
+
+  const activeIndex = items.findIndex((item) => item.name === active);
+  const shown = hover ?? (activeIndex >= 0 ? activeIndex : null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || shown == null) {
+      setCapsule((current) => ({ ...current, on: false }));
+      return;
+    }
+    const place = () => {
+      const item = list.querySelectorAll("[data-nav-item]")[shown];
+      if (!item || item.offsetWidth === 0) return;
+      setCapsule({ left: item.offsetLeft, width: item.offsetWidth, on: true });
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [shown]);
+
+  return (
+    <nav className={`site-nav__rail site-nav__rail--${side}`} aria-label={`Primary ${side}`}>
+      <ul
+        ref={listRef}
+        onMouseLeave={() => setHover(null)}
+      >
+        <span
+          className={`site-nav__capsule ${capsule.on ? "is-on" : ""}`}
+          style={{ transform: `translateX(${capsule.left}px)`, width: capsule.width }}
+        />
+        {items.map((item, index) => (
+          <li key={item.name}>
+            <button
+              type="button"
+              data-nav-item
+              className={item.name === active ? "is-active" : undefined}
+              aria-current={item.name === active ? "page" : undefined}
+              onMouseEnter={() => setHover(index)}
+              onFocus={() => setHover(index)}
+              onBlur={() => setHover(null)}
+              onClick={() => item.onSelect(item)}
+            >
+              {item.name}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
-  const [targetSection, setTargetSection] = useState(null);
   const hideOnLab = pathname?.startsWith("/nav-lab");
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("Home");
+  const [pendingSection, setPendingSection] = useState(null);
 
-  const scrollToSection = (sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      const offset = sectionId === "hero" ? 384 : 0;
-      const position = section.offsetTop - offset;
-      window.scrollTo({ top: position, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    // Handle scroll after route change
-    if (targetSection) {
-      const timer = setInterval(() => {
-        const section = document.getElementById(targetSection);
-        if (section) {
-          clearInterval(timer);
-          const offset = targetSection === "hero" ? 384 : 0;
-          const position = section.offsetTop - offset;
-          window.scrollTo({ top: position, behavior: "smooth" });
-          setTargetSection(null);
-        }
-      }, 100);
-
-      // Cleanup interval after 3 seconds if section not found
-      setTimeout(() => clearInterval(timer), 3000);
-      return () => clearInterval(timer);
-    }
-  }, [targetSection, pathname]);
-
-  const handleNavigation = async (item) => {
+  const go = async (item) => {
+    setOpen(false);
+    setActive(item.name);
     if (item.href) {
       router.push(item.href);
-    } else {
-      setTargetSection(item.sectionId);
-      if (pathname !== '/') {
-        await router.push('/');
-      } else {
-        scrollToSection(item.sectionId);
-      }
+      return;
     }
-    
-    const drawerCheckbox = document.getElementById("my-drawer-4");
-    if (drawerCheckbox) drawerCheckbox.checked = false;
-    setIsOpen(false);
+    if (pathname !== "/") {
+      setPendingSection(item.name === "Home" ? "top" : item.sectionId);
+      router.push("/");
+      return;
+    }
+    if (item.name === "Home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    scrollToSection(item.sectionId);
+  };
+
+  const goHome = (event) => {
+    event.preventDefault();
+    go(NAV_ITEMS[0]);
   };
 
   useEffect(() => {
-    const drawerCheckbox = document.getElementById("my-drawer-4");
-    const handleChange = () => setIsOpen(drawerCheckbox.checked);
-
-    window.addEventListener("scroll", function () {
-      const navbar = document.querySelector(".nav");
-      if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-      } else {
-        navbar.classList.remove("scrolled");
+    if (!pendingSection) return undefined;
+    const timer = setInterval(() => {
+      if (pendingSection === "top" || document.getElementById(pendingSection)) {
+        clearInterval(timer);
+        if (pendingSection === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+        else scrollToSection(pendingSection);
+        setPendingSection(null);
       }
-    });
+    }, 100);
+    const stop = setTimeout(() => clearInterval(timer), 3000);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(stop);
+    };
+  }, [pendingSection, pathname]);
 
-    if (!drawerCheckbox) return;
-    drawerCheckbox.addEventListener("change", handleChange);
-    return () => drawerCheckbox.removeEventListener("change", handleChange);
-  }, []);
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (pathname !== "/") return;
+      let current = "Home";
+      for (const item of NAV_ITEMS) {
+        const id = SECTION_FOR[item.name];
+        if (!id) continue;
+        const section = document.getElementById(id);
+        if (!section) continue;
+        if (section.getBoundingClientRect().top <= 140) current = item.name;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname === "/about") setActive("About");
+    else if (pathname !== "/") setActive("");
+  }, [pathname]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   if (hideOnLab) return null;
 
+  const left = LEFT.map((item) => ({ ...item, onSelect: go }));
+  const right = RIGHT.map((item) => ({ ...item, onSelect: go }));
+
   return (
-    <div className="drawer drawer-end py-4 px-8 sticky top-0 z-[1000] nav">
-      <input id="my-drawer-4" type="checkbox" className="drawer-toggle" />
-      <div className="drawer-content flex items-center justify-between peer ">
-        {/* Page content here */}
-        <Link href={"/"}>
-          <Image
-            src={"/logo.jpeg"}
-            height={96}
-            width={96}
-            alt="Dyvos"
-            className="-ml-4 logo"
-          />
-        </Link>
-
-        <label
-          htmlFor="my-drawer-4"
-          className="drawer-button flex gap-2  items-center group cursor-pointer label"
-        >
-          <spam className="text-sky-800 text-sm cursor-pointer group-hover:text-white hover:text-white duration-500  tracking-widest font-medium">
-            MENU
-          </spam>
-          <Menu size={34} strokeWidth={2} />
-        </label>
+    <header className={`site-nav ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="site-nav__desktop">
+        <PillRail items={left} active={active} side="left" />
+        <a href="/" className="site-nav__brand" onClick={goHome}>
+          <Image src="/dyvos-mark.png" alt="" width={82} height={30} priority />
+          <span>Dyvos</span>
+        </a>
+        <PillRail items={right} active={active} side="right" />
       </div>
-      <div className="drawer-side">
-        <label
-          htmlFor="my-drawer-4"
-          aria-label="close sidebar"
-          className="drawer-overlay"
-        ></label>
-        <ul className="menu bg-base-200 text-base-content min-h-full w-72 p-8 flex flex-col gap-5 ">
-          {/* Sidebar content here */}
-          <motion.div
-            variants={sidebarItemVariants}
-            initial="hidden"
-            animate={isOpen ? "visible" : "hidden"}
-            className="flex-col gap-8 "
-          >
-            <div className="flex justify-between  items-center mb-12">
-              <h3 className="text-sky-700 text-xs cursor-pointer  hover:text-white duration-500  tracking-widest font-medium">
-                NAVIGATION
-              </h3>
-              <label
-                htmlFor="my-drawer-4"
-                className="bg-black p-1.5 rounded-sm cursor-pointer group"
-              >
-                <X
-                  size={14}
-                  strokeWidth={5}
-                  className="group-hover:text-sky-800 duration-500"
-                />
-              </label>
-            </div>
-            {/* Sidebar Menu Items */}
-            <motion.ul className="flex flex-col gap-8">
-              {[
-                { name: "Home", sectionId: "hero" },
-                { name: "About", href: "/about" },
-                { name: "Services", sectionId: "target-about" },
-                { name: "Works", sectionId: "works" },
-                { name: "Clients", sectionId: "clients" },
-                { name: "Contact", sectionId: "target-project" },
-              ].map((item, index) => (
-                <motion.li
-                  key={index}
-                  custom={index}
-                  variants={sidebarItemInsideVariants}
-                  initial="hidden"
-                  animate={isOpen ? "visible" : "hidden"}
-                  className="font-medium text-lg text-white"
-                >
-                  <span
-                    onClick={() => handleNavigation(item)}
-                    className="cursor-pointer p-0"
-                  >
-                    {item.name}
-                  </span>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </motion.div>
 
-          <motion.div
-            initial="hidden"
-            animate={isOpen ? "visible" : "hidden"}
-            variants={sidebarItemVariants}
-            className="mt-8 text-gray-500 leading-6"
+      <div className="site-nav__mobile">
+        <div className="site-nav__bar">
+          <a href="/" className="site-nav__brand" onClick={goHome}>
+            <Image src="/dyvos-mark.png" alt="" width={72} height={26} priority />
+            <span>Dyvos</span>
+          </a>
+          <button
+            type="button"
+            className="site-nav__menu-btn"
+            aria-expanded={open}
+            aria-controls="site-nav-sheet"
+            onClick={() => setOpen((value) => !value)}
           >
-            <motion.p className="mt-8 text-gray-500 leading-6">
-              Innovative Software Solutions for Your Business Success Empowering
-              companies with tailored software solutions to optimize
-              performance, enhance efficiency, and drive growth.
-            </motion.p>
-            <motion.div className="flex gap-4 mt-2">
-              <motion.li>
-                <SocialIcon
-                  network="twitter"
-                  bgColor="transparent"
-                  style={{
-                    height: "36px",
-                    width: "36px",
-                  }}
-                  fgColor="#646464ab"
-                />
-              </motion.li>
-              <motion.li>
-                <SocialIcon
-                  network="instagram"
-                  bgColor="transparent"
-                  style={{
-                    height: "36px",
-                    width: "36px",
-                  }}
-                  fgColor="#646464ab"
-                />
-              </motion.li>
-              <motion.li>
-                <SocialIcon
-                  network="facebook"
-                  bgColor="transparent"
-                  style={{
-                    height: "36px",
-                    width: "36px",
-                  }}
-                  fgColor="#646464ab"
-                />
-              </motion.li>
-              <motion.li>
-                <SocialIcon
-                  bgColor="transparent"
-                  url="https://linkedin.com/in/couetilc"
-                  style={{
-                    height: "36px",
-                    width: "36px",
-                  }}
-                  fgColor="#646464ab"
-                />
-              </motion.li>
-            </motion.div>
-          </motion.div>
-        </ul>
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+        <div id="site-nav-sheet" className="site-nav__sheet" hidden={!open}>
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              className={item.name === active ? "is-active" : undefined}
+              aria-current={item.name === active ? "page" : undefined}
+              onClick={() => go(item)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
       </div>
-    </div>
+    </header>
   );
-};
-export default Navbar;
+}
