@@ -1,6 +1,6 @@
-"use client"; // ✅ Needed for useState and useEffect
+"use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Hero from "./components/Hero";
 import Section from "./components/Section";
 import Section2 from "./components/Section2";
@@ -8,23 +8,40 @@ import Section3 from "./components/Section3";
 import Section4 from "./components/Section4";
 import Section6 from "./components/Section6";
 import Footer from "./components/Footer";
-import Loading from "./loading";
+import Splash from "./components/Splash";
 
 export default function Home() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [animDone, setAnimDone] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [gone, setGone] = useState(false);
+
+  const handleFinished = useCallback(() => setAnimDone(true), []);
+  const handleLeft = useCallback(() => setGone(true), []);
+  const handleHeroReady = useCallback(() => setHeroReady(true), []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowSplash(false), 1500); // Show for 1 second
-    return () => clearTimeout(timer);
+    const fallback = setTimeout(() => {
+      setAnimDone(true);
+      setHeroReady(true);
+    }, 8000);
+    return () => clearTimeout(fallback);
   }, []);
 
-  if (showSplash) {
-    return <Loading />;
-  }
+  useEffect(() => {
+    if (animDone && heroReady) setLeaving(true);
+  }, [animDone, heroReady]);
 
   return (
     <>
-      <Hero />
+      {!gone ? (
+        <Splash
+          leaving={leaving}
+          onFinished={handleFinished}
+          onLeft={handleLeft}
+        />
+      ) : null}
+      <Hero onReady={handleHeroReady} />
       <Section />
       <Section2 />
       <Section3 />
