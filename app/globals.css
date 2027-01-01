@@ -38,6 +38,9 @@ p {
 
 .splash-logo {
   opacity: 0;
+}
+
+.splash-logo.is-ready {
   animation: splash-fade-in 450ms ease-out forwards;
 }
 
@@ -51,7 +54,8 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-logo {
+  .splash-logo,
+  .splash-logo.is-ready {
     animation: none;
     opacity: 1;
   }
