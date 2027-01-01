@@ -1,0 +1,132 @@
+.still-copy {
+  position: relative;
+  isolation: isolate;
+  height: 190vh;
+  background: #080c10;
+  color: #f2f5f7;
+}
+
+.still-copy__pin {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.still-copy__stage,
+.still-copy__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.still-copy__frame {
+  transform-origin: 50% 46%;
+}
+
+.still-copy__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 9, 12, 0.82) 0%,
+      rgba(6, 9, 12, 0.46) 38%,
+      rgba(6, 9, 12, 0.12) 68%,
+      rgba(6, 9, 12, 0.28) 100%
+    );
+}
+
+.still-copy__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%;
+  max-width: 40rem;
+  padding: 108px 28px 176px;
+  box-sizing: border-box;
+}
+
+.still-copy__welcome {
+  margin: 0 0 18px;
+  color: #cfd9e0;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.still-copy__title {
+  margin: 0;
+  color: #f7f4ee;
+  font-family: var(--font-lora), serif;
+  font-size: clamp(1.85rem, 1.1rem + 2.3vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+.still-copy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.still-copy__actions button {
+  appearance: none;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1.5px solid rgba(247, 244, 238, 0.8);
+  background: transparent;
+  color: #f7f4ee;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.still-copy__actions button:focus-visible {
+  outline: 2px solid #f7f4ee;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .still-copy__actions button:hover {
+    background: #f7f4ee;
+    color: #14181c;
+  }
+}
+
+@media (min-width: 800px) {
+  .still-copy__copy {
+    padding-left: 80px;
+    padding-right: 40px;
+    max-width: 46rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .still-copy__copy {
+    padding: 96px 20px 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .still-copy {
+    height: auto;
+  }
+
+  .still-copy__pin {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .still-copy__frame {
+    transform: none !important;
+  }
+}

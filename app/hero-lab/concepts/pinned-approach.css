@@ -1,0 +1,120 @@
+.pinned-approach {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #05080c;
+  color: #f3f6f8;
+}
+
+.pinned-approach__stage,
+.pinned-approach__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.pinned-approach__frame {
+  transform-origin: 50% 46%;
+}
+
+.pinned-approach__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 12, 0.62) 0%,
+      rgba(5, 8, 12, 0.18) 32%,
+      rgba(5, 8, 12, 0.28) 68%,
+      rgba(5, 8, 12, 0.78) 100%
+    );
+}
+
+.pinned-approach__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 112px 28px 176px;
+  box-sizing: border-box;
+}
+
+.pinned-approach__welcome {
+  margin: 0 0 14px;
+  color: #d5dee6;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.pinned-approach__title {
+  margin: 0;
+  max-width: 18em;
+  color: #f7f4ee;
+  font-family: var(--font-lora), serif;
+  font-size: clamp(1.9rem, 1.15rem + 2.4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.pinned-approach__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pinned-approach__actions button {
+  appearance: none;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid rgba(247, 244, 238, 0.78);
+  background: transparent;
+  color: #f7f4ee;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.pinned-approach__actions button:focus-visible {
+  outline: 2px solid #f7f4ee;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pinned-approach__actions button:hover {
+    background: #f7f4ee;
+    color: #12161a;
+  }
+}
+
+@media (min-width: 800px) {
+  .pinned-approach__copy {
+    padding-left: 72px;
+    padding-right: 72px;
+    padding-bottom: 148px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pinned-approach__copy {
+    padding: 104px 20px 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinned-approach__frame,
+  .pinned-approach__copy {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

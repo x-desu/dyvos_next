@@ -1,0 +1,47 @@
+.magenta-jamb__block {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  background: #090b0e;
+  color: #f4f7f8;
+}
+
+.magenta-jamb__jamb {
+  background: #ff2e86;
+}
+
+.magenta-jamb__copy {
+  padding: 72px 24px 88px 22px;
+}
+
+.magenta-jamb__copy h2 {
+  margin: 0 0 22px;
+  color: #ffffff;
+  font-size: clamp(2.35rem, 5.5vw, 3.7rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.magenta-jamb__copy p {
+  margin: 0;
+  max-width: 38rem;
+  color: #f0f4f7;
+  font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.52;
+}
+
+.magenta-jamb__copy strong {
+  color: #ff7ab3;
+  font-weight: 700;
+}
+
+@media (min-width: 960px) {
+  .magenta-jamb__block {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .magenta-jamb__copy {
+    padding: 104px 80px 120px 48px;
+  }
+}

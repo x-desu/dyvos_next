@@ -90,8 +90,8 @@ const Hero = ({ onReady }) => {
           WELCOME TO DYVOS
         </h1>
         <p className="font-medium text-3xl md:text-5xl lg:text-6xl leading-snug lg:leading-normal lg:tracking-wider max-w-xs sm:max-w-2xl lg:max-w-4xl">
-          We are a creative group of people who design influential brands and
-          digital experiences.
+          A creative group designing influential brands and digital
+          experiences.
         </p>
         <div className="flex gap-8 mt-24">
           <button

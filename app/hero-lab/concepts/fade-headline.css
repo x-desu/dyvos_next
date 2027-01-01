@@ -1,0 +1,139 @@
+.fade-headline {
+  position: relative;
+  height: 210vh;
+  background: #04070a;
+  color: #f3f6f8;
+}
+
+.fade-headline__pin {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.fade-headline__stage,
+.fade-headline__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.fade-headline__frame {
+  transform-origin: 50% 46%;
+}
+
+.fade-headline__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 46%,
+      rgba(4, 7, 10, 0.08) 0%,
+      rgba(4, 7, 10, 0.42) 58%,
+      rgba(4, 7, 10, 0.78) 100%
+    );
+}
+
+.fade-headline__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 108px 28px 176px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.fade-headline__text {
+  width: min(42rem, 100%);
+}
+
+.fade-headline__welcome {
+  margin: 0 0 16px;
+  color: #d5dee6;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.fade-headline__title {
+  margin: 0;
+  color: #f7f4ee;
+  font-family: var(--font-lora), serif;
+  font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.fade-headline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.fade-headline__actions button {
+  appearance: none;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1.5px solid rgba(247, 244, 238, 0.82);
+  background: transparent;
+  color: #f7f4ee;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.fade-headline__actions button:focus-visible {
+  outline: 2px solid #f7f4ee;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .fade-headline__actions button:hover {
+    background: #f7f4ee;
+    color: #14181c;
+  }
+}
+
+@media (min-width: 800px) {
+  .fade-headline__copy {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+}
+
+@media (max-width: 720px) {
+  .fade-headline__copy {
+    padding: 96px 20px 200px;
+  }
+
+  .fade-headline__actions {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-headline {
+    height: auto;
+  }
+
+  .fade-headline__pin {
+    position: relative;
+  }
+
+  .fade-headline__frame,
+  .fade-headline__text {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
