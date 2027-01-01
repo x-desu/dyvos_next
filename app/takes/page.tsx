@@ -50,6 +50,7 @@ export default function TakesPage() {
           then compare it with the others. The live homepage is unchanged.
         </p>
         <p className="takes__links">
+          <a href="/show">Videos and screenshots</a>
           <a href="/hero-lab">Hero studies</a>
           <a href="/theme-lab">Color studies</a>
         </p>
