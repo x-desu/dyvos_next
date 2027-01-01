@@ -38,10 +38,28 @@ p {
 
 .splash-logo {
   display: block;
-  width: min(56vw, 300px);
+  width: min(58vw, calc(46dvh * 612 / 348), 280px);
   height: auto;
   aspect-ratio: 612 / 348;
   opacity: 0;
+}
+
+@media (min-width: 640px) {
+  .splash-logo {
+    width: min(42vw, calc(48dvh * 612 / 348), 300px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .splash-logo {
+    width: min(28vw, calc(46dvh * 612 / 348), 320px);
+  }
+}
+
+@media (max-height: 520px) {
+  .splash-logo {
+    width: min(46vw, calc(58dvh * 612 / 348), 240px);
+  }
 }
 
 .splash-logo.is-ready {
