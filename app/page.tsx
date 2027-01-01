@@ -14,7 +14,8 @@ export default function Home() {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowSplash(false), 1500); // Show for 1 second
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => setShowSplash(false), reduceMotion ? 0 : 1500);
     return () => clearTimeout(timer);
   }, []);
 

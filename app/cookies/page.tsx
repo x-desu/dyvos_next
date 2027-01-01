@@ -37,7 +37,7 @@ const CookiesPolicy = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-900 text-gray-100">
+      <div className="min-h-screen bg-gray-900 pt-20 text-gray-100">
         <div className="p-16 sm:px-6 lg:col-span-3 lg:px-8 max-w-full sm:max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg xl:max-w-screen-xl mx-auto">
           <motion.div
             className="flex items-center space-x-3 mb-8"

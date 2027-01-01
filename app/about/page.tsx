@@ -1,70 +1,66 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
   title: "About Dyvos Tech",
-  description: "Learn more about Dyvos Tech and our mission to innovate.",
+  description:
+    "Dyvos builds AI software for healthcare diagnosis support, clinical content, reporting, and operations.",
 };
 
 const AboutPage = () => {
   return (
     <>
-      <div className="bg-base-200">
-        {/* Parallax Hero Section */}
-        <div className="relative h-[50vh] lg:h-[70vh] bg-fixed bg-center bg-cover">
-          <div className="hidden sm:block">
-            <Image
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-              src="/about.png"
-              alt="About Dyvos"
-              layout="fill"
-              objectFit="cover"
-              priority
-            />
+      <div className="bg-[#f4f7f8] text-[#102028]">
+        <section className="relative flex min-h-[60vh] items-end overflow-hidden bg-[#07151c] pt-24 text-white">
+          <Image
+            src="/about.png"
+            alt=""
+            fill
+            priority
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[#07151c]/65" />
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-14 sm:px-8">
+            <p className="text-sm font-medium text-[#d7e6ea]">About</p>
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
+              Software for the people who run care.
+            </h1>
           </div>
-          <div className="block sm:hidden">
-            <Image
-              className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-              src="/about.png"
-              alt="About Dyvos"
-              layout="fill"
-              objectFit="cover"
-              priority
-            />
-          </div>
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-            <h1 className="text-white text-5xl lg:text-6xl font-bold">About Dyvos</h1>
-          </div>
-        </div>
+        </section>
 
-        {/* About Content Section */}
-        <section className="py-20 lg:py-32 text-center bg-neutral-950 text-stone-100 px-8 lg:px-20">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-8">Who We Are</h2>
-            <p className="text-xl lg:text-2xl text-gray-300 leading-relaxed">
-              At Dyvos, we're more than just a service provider. We're a team of
-              dedicated professionals committed to supporting your business at
-              every step. Whether it's managing financial operations or scaling
-              your growth, we are here to help.
+        <section className="px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
+            <h2 className="text-4xl font-semibold tracking-tight">Who we are</h2>
+            <p className="text-lg leading-8 text-[#3a5058]">
+              Dyvos is a healthcare software studio. We build AI-assisted tools
+              for diagnosis support, clinical content, reporting, and the
+              operations around patient care. The work starts with the team that
+              will use the system, then the model and the interface follow.
             </p>
           </div>
         </section>
 
-        {/* Parallax Vision Section */}
-        <div className="relative h-[50vh] lg:h-[70vh] bg-fixed bg-center bg-cover">
-          <Image
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-            src="/about.png"
-            alt="Our Vision"
-            layout="fill"
-            objectFit="cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex justify-center items-center">
-            <h2 className="text-white text-4xl lg:text-5xl font-bold">Our Vision</h2>
+        <section className="bg-[#07151c] px-5 py-20 text-white sm:px-8 sm:py-28">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
+            <h2 className="text-4xl font-semibold tracking-tight">Our vision</h2>
+            <div>
+              <p className="text-lg leading-8 text-[#d7e6ea]">
+                Healthcare teams should not have to fight their software to see
+                a record, file a report, or train a colleague. We want the
+                systems around care to be clear, secure, and quiet enough that
+                the clinical work stays in front.
+              </p>
+              <Link
+                href="/#target-project"
+                className="mt-8 inline-flex min-h-11 items-center bg-white px-5 py-3 text-sm font-semibold text-[#07151c]"
+              >
+                Start a project
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
       <Footer />
     </>
