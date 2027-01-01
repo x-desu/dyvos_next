@@ -1,0 +1,206 @@
+.bottom-rail {
+  --rail-ink: #f3f6f8;
+  --rail-floor: #0b1218;
+  --rail-edge: rgba(214, 228, 238, 0.28);
+  --rail-fill: #e8eef2;
+  --rail-fill-ink: #101820;
+  --rail-bottom: 7.5rem;
+  --rail-pad-x: clamp(1.25rem, 4vw, 3rem);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--rail-ink);
+  background: var(--rail-floor);
+}
+
+.bottom-rail__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bottom-rail__still,
+.bottom-rail__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.bottom-rail__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(6, 10, 16, 0.28) 0%,
+      rgba(6, 10, 16, 0.12) 28%,
+      rgba(6, 10, 16, 0.18) 58%,
+      rgba(6, 10, 16, 0.55) 100%
+    );
+}
+
+.bottom-rail__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--rail-bottom);
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem var(--rail-pad-x) 1.35rem;
+  border-top: 1px solid var(--rail-edge);
+  background: linear-gradient(
+    to top,
+    rgba(7, 11, 16, 0.88) 0%,
+    rgba(7, 11, 16, 0.72) 62%,
+    rgba(7, 11, 16, 0.28) 100%
+  );
+}
+
+.bottom-rail__headline {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--rail-ink);
+  font-family: var(--font-lora), serif;
+  font-size: clamp(1.375rem, 1.15rem + 1.1vw, 2rem);
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.bottom-rail__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bottom-rail__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.bottom-rail__btn--primary {
+  background: var(--rail-fill);
+  color: var(--rail-fill-ink);
+}
+
+.bottom-rail__btn--ghost {
+  background: transparent;
+  border-color: rgba(232, 238, 242, 0.62);
+  color: var(--rail-ink);
+}
+
+.bottom-rail__btn:focus-visible {
+  outline: 2px solid #f4f8fb;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .bottom-rail__btn--primary:hover {
+    background: #ffffff;
+  }
+
+  .bottom-rail__btn--ghost:hover {
+    background: rgba(232, 238, 242, 0.1);
+    border-color: rgba(244, 248, 251, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bottom-rail__rail {
+    animation: bottom-rail-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes bottom-rail-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.15rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-rail__video {
+    display: none;
+  }
+
+  .bottom-rail__rail {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .bottom-rail__btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .bottom-rail {
+    --rail-bottom: 11.25rem;
+  }
+
+  .bottom-rail__rail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+    padding-top: 1.1rem;
+    padding-bottom: 1.15rem;
+  }
+
+  .bottom-rail__headline {
+    max-width: none;
+    font-size: clamp(1.25rem, 4.6vw, 1.5rem);
+    line-height: 1.4;
+  }
+
+  .bottom-rail__actions {
+    width: 100%;
+  }
+
+  .bottom-rail__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-height: 540px) {
+  .bottom-rail__headline {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .bottom-rail__rail {
+    padding-top: 0.85rem;
+    padding-bottom: 0.9rem;
+    gap: 0.75rem;
+  }
+}
