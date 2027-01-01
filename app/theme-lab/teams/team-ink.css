@@ -1,0 +1,38 @@
+.team-ink__block {
+  padding: 72px 24px 88px;
+  background: #090b0e;
+  color: #f4f7f8;
+}
+
+.team-ink__block h2 {
+  margin: 0 0 28px;
+  color: #f7fafc;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.team-ink__block p {
+  margin: 0;
+  max-width: 40rem;
+  color: #e7eef2;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.team-ink__block strong {
+  display: inline;
+  color: #ff2e86;
+  font-size: clamp(1.7rem, 4.4vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 960px) {
+  .team-ink__block {
+    padding: 104px 80px 120px;
+  }
+}

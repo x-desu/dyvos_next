@@ -1,0 +1,35 @@
+.cadmium-slab__block {
+  padding: 72px 24px 88px;
+  background: #f0c400;
+  color: #14120c;
+  text-align: left;
+}
+
+.cadmium-slab__block h2 {
+  margin: 0 0 22px;
+  max-width: 16ch;
+  color: #14120c;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.cadmium-slab__block p {
+  margin: 0;
+  max-width: 38rem;
+  color: #1c1912;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.cadmium-slab__block strong {
+  font-weight: 700;
+}
+
+@media (min-width: 960px) {
+  .cadmium-slab__block {
+    padding: 104px 80px 120px;
+  }
+}

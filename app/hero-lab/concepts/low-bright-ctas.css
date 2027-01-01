@@ -1,0 +1,154 @@
+.low-bright {
+  position: relative;
+  height: 200vh;
+  background: #05080c;
+  color: #f4f7f8;
+}
+
+.low-bright__pin {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.low-bright__stage,
+.low-bright__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.low-bright__frame {
+  transform-origin: 50% 46%;
+}
+
+.low-bright__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 12, 0.55) 0%,
+      rgba(5, 8, 12, 0.12) 34%,
+      rgba(5, 8, 12, 0.2) 62%,
+      rgba(5, 8, 12, 0.72) 100%
+    );
+}
+
+.low-bright__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 108px 28px 0;
+  box-sizing: border-box;
+}
+
+.low-bright__welcome {
+  margin: 0 0 14px;
+  color: #d7e1e8;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.low-bright__title {
+  margin: 0;
+  max-width: 16em;
+  color: #f7f4ee;
+  font-family: var(--font-lora), serif;
+  font-size: clamp(1.8rem, 1.05rem + 2.2vw, 3.05rem);
+  font-weight: 400;
+  line-height: 1.16;
+}
+
+.low-bright__dock {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 148px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.low-bright__btn {
+  appearance: none;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 2px solid #f7f4ee;
+  background: rgba(8, 12, 16, 0.42);
+  color: #f7f4ee;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.low-bright__btn--fill {
+  background: #f7f4ee;
+  color: #12161a;
+}
+
+.low-bright__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .low-bright__btn:hover {
+    background: #fff;
+    color: #12161a;
+  }
+}
+
+@media (min-width: 800px) {
+  .low-bright__copy {
+    padding-left: 72px;
+    padding-right: 72px;
+  }
+
+  .low-bright__dock {
+    left: 72px;
+    right: auto;
+    bottom: 132px;
+  }
+}
+
+@media (max-width: 720px) {
+  .low-bright__copy {
+    padding: 92px 20px 0;
+  }
+
+  .low-bright__dock {
+    left: 16px;
+    right: 16px;
+    bottom: 168px;
+  }
+
+  .low-bright__btn {
+    flex: 1 1 calc(50% - 12px);
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .low-bright {
+    height: auto;
+  }
+
+  .low-bright__pin {
+    position: relative;
+  }
+
+  .low-bright__frame {
+    transform: none !important;
+  }
+}

@@ -1,57 +1,73 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import BottomRail from "./concepts/BottomRail";
-import CenteredQuiet from "./concepts/CenteredQuiet";
-import ExitOpening from "./concepts/ExitOpening";
-import LivingCorridor from "./concepts/LivingCorridor";
-import SplitFrame from "./concepts/SplitFrame";
-import TypeStage from "./concepts/TypeStage";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import FadeHeadline from "./concepts/FadeHeadline";
+import LowBrightCtas from "./concepts/LowBrightCtas";
+import PinnedApproach from "./concepts/PinnedApproach";
+import RestoredPush from "./concepts/RestoredPush";
+import StillCopyScale from "./concepts/StillCopyScale";
+import "./hero-shared.css";
 import "./hero-lab.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CONCEPTS = [
   {
-    id: "living",
-    name: "Care systems",
-    note: "Left aligned. Care systems, built to be used.",
+    id: "restored",
+    name: "Restored push",
+    note: "Previous layout. Scroll moves further into the exit.",
   },
   {
-    id: "centered",
-    name: "Less friction",
-    note: "Centered. Healthcare work, with less friction.",
+    id: "pinned",
+    name: "Pinned approach",
+    note: "The page holds while the corridor advances, then the copy lifts.",
   },
   {
-    id: "split",
-    name: "Clinic software",
-    note: "Split frame. Software for the people running the clinic.",
+    id: "still",
+    name: "Still copy",
+    note: "Copy stays put. The corridor plays, and scroll scales toward the exit.",
   },
   {
-    id: "type",
-    name: "The report",
-    note: "Large type. The record, then the report.",
+    id: "bright",
+    name: "Low bright CTAs",
+    note: "Bright actions sit low while the corridor continues behind them.",
   },
   {
-    id: "rail",
-    name: "The shift",
-    note: "Bottom rail. The system behind the shift.",
-  },
-  {
-    id: "opening",
-    name: "The work",
-    note: "Low on the photograph. Built for the people already doing the work.",
+    id: "fade",
+    name: "Fade headline",
+    note: "The headline fades as the corridor advances. The buttons remain.",
   },
 ] as const;
 
 type ConceptId = (typeof CONCEPTS)[number]["id"];
 
 export default function HeroLab() {
-  const [concept, setConcept] = useState<ConceptId>("living");
+  const [concept, setConcept] = useState<ConceptId>("restored");
   const current = CONCEPTS.find((item) => item.id === concept) ?? CONCEPTS[0];
 
   useEffect(() => {
-    const fromHash = window.location.hash.replace("#", "") as ConceptId;
-    if (CONCEPTS.some((item) => item.id === fromHash)) setConcept(fromHash);
+    const applyHash = () => {
+      const fromHash = window.location.hash.replace("#", "") as ConceptId;
+      if (CONCEPTS.some((item) => item.id === fromHash)) setConcept(fromHash);
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
   }, []);
+
+  useEffect(() => {
+    const update = () => ScrollTrigger.update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => window.cancelAnimationFrame(frame);
+  }, [concept]);
 
   const choose = (id: ConceptId) => {
     setConcept(id);
@@ -61,12 +77,11 @@ export default function HeroLab() {
   return (
     <main className="hero-lab">
       <div className="hero-lab__stage" data-concept={concept}>
-        {concept === "living" ? <LivingCorridor /> : null}
-        {concept === "centered" ? <CenteredQuiet /> : null}
-        {concept === "split" ? <SplitFrame /> : null}
-        {concept === "type" ? <TypeStage /> : null}
-        {concept === "rail" ? <BottomRail /> : null}
-        {concept === "opening" ? <ExitOpening /> : null}
+        {concept === "restored" ? <RestoredPush /> : null}
+        {concept === "pinned" ? <PinnedApproach /> : null}
+        {concept === "still" ? <StillCopyScale /> : null}
+        {concept === "bright" ? <LowBrightCtas /> : null}
+        {concept === "fade" ? <FadeHeadline /> : null}
       </div>
 
       <div className="hero-lab__dock" role="tablist" aria-label="Hero concepts">
