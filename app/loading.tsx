@@ -1,35 +1,43 @@
 "use client";
 
-import Image from "next/image";
-// import { motion } from "motion/react";
-export default function Loading() {
-  return (
-    <div className="flex flex-col items-center justify-center h-screen w-screen bg-black ">
-      <Image src="/opengraph-image.gif" alt="logo" width={150} height={150} />
-      <div className="h-4" />
+import { useEffect, useState } from "react";
 
-      {/* Animated Bars */}
-      {/* <div className="flex gap-2 items-center">
-        {[
-          { height: "h-4", delay: 0 }, // Left (Small)
-          { height: "h-8", delay: 0.2 }, // Middle (Big)
-          { height: "h-4", delay: 0.4 }, // Right (Small)
-        ].map((bar, i) => (
-          <motion.div
-            key={i}
-            className={`w-2 ${bar.height} bg-sky-800 rounded-full`}
-            initial={{ x: 0, opacity: 0.5 }}
-            animate={{ x: [-0.5, 1, -0.5], opacity: [0.5, 1, 0.5] }} // Wave + Fade effect
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              repeatType: "reverse",
-              ease: "easeInOut",
-              delay: bar.delay, // Staggered animation
-            }}
-          />
-        ))}
-      </div> */}
+export default function Loading() {
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return (
+    <div className="fixed inset-0 z-[3000] flex items-center justify-center bg-black">
+      {reduceMotion ? (
+        <img
+          src="/splash-logo.png"
+          alt="Dyvos"
+          width={960}
+          height={534}
+          className="h-auto w-[min(86vw,460px)]"
+        />
+      ) : (
+        <video
+          className="h-auto w-[min(86vw,460px)]"
+          width={960}
+          height={534}
+          poster="/splash-logo.png"
+          autoPlay
+          muted
+          playsInline
+          preload="auto"
+          aria-label="Dyvos"
+        >
+          <source src="/splash-logo.mp4" type="video/mp4" />
+        </video>
+      )}
     </div>
   );
 }

@@ -14,7 +14,7 @@ export default function Home() {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowSplash(false), 1500); // Show for 1 second
+    const timer = setTimeout(() => setShowSplash(false), 2600);
     return () => clearTimeout(timer);
   }, []);
 
