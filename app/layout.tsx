@@ -33,6 +33,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-black">
+      <head>
+        <link
+          rel="preload"
+          href="/splash-logo.mp4"
+          as="video"
+          type="video/mp4"
+        />
+      </head>
       <body
         className={`${montserrat.variable} ${lora.variable} bg-black antialiased `}
       >

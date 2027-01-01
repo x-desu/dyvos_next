@@ -36,6 +36,27 @@ p {
   z-index: 50; /* Higher than DecayCard */
 }
 
+.splash-logo {
+  opacity: 0;
+  animation: splash-fade-in 450ms ease-out forwards;
+}
+
+@keyframes splash-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
