@@ -73,6 +73,7 @@ export default function ShowPage() {
           brighter opening and team treatments. The live homepage is unchanged.
         </p>
         <p className="show__links">
+          <a href="/clarity">Sharp corridor</a>
           <a href="/takes">Full-size takes</a>
           <a href="/hero-lab">Hero studies</a>
           <a href="/theme-lab">Color studies</a>
