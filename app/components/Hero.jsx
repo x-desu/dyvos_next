@@ -132,14 +132,13 @@ const Hero = ({ onReady, active = false }) => {
         }}
       >
         <div className="hero-corridor">
-          {reduced ? (
-            <img
-              src={take.poster}
-              alt=""
-              onLoad={markReady}
-              onError={markReady}
-            />
-          ) : (
+          <img
+            src={take.poster}
+            alt=""
+            onLoad={reduced ? markReady : undefined}
+            onError={reduced ? markReady : undefined}
+          />
+          {reduced ? null : (
             <video
               key={take.id}
               ref={videoRef}
