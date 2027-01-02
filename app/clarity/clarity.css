@@ -1,0 +1,174 @@
+.clarity {
+  background: #07090c;
+  color: #f3f6f8;
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+.clarity__intro,
+.clarity__reel {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.clarity__intro {
+  padding-top: 7.5rem;
+  padding-bottom: 2rem;
+}
+
+.clarity__intro p:first-child {
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+}
+
+.clarity__intro h1,
+.clarity__reel h2,
+.clarity-study h2 {
+  font-family: var(--font-lora), serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.clarity__intro h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+.clarity__intro p,
+.clarity__reel p,
+.clarity-study__note {
+  margin: 0;
+  line-height: 1.55;
+  color: #d5dee4;
+}
+
+.clarity__links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.1rem !important;
+}
+
+.clarity__links a,
+.clarity-study__actions a {
+  color: #f0c400;
+  text-underline-offset: 0.2em;
+}
+
+.clarity__reel {
+  list-style: none;
+  padding-bottom: 3rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.clarity__reel h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.4rem;
+}
+
+.clarity__reel video,
+.clarity-study__video {
+  display: block;
+  width: 100%;
+  background: #000;
+}
+
+.clarity__reel video {
+  margin-top: 0.8rem;
+  aspect-ratio: 16 / 9;
+}
+
+.clarity-study {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #05080c;
+}
+
+.clarity-study__video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+
+.clarity-study__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 12, 0.55) 0%,
+    rgba(5, 8, 12, 0.12) 36%,
+    rgba(5, 8, 12, 0.28) 68%,
+    rgba(5, 8, 12, 0.78) 100%
+  );
+}
+
+.clarity-study__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 7.5rem 1.5rem 5.5rem;
+  box-sizing: border-box;
+}
+
+.clarity-study__index,
+.clarity-study__welcome {
+  margin: 0 0 0.7rem;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+}
+
+.clarity-study h2 {
+  margin: 0;
+  max-width: 16em;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.clarity-study__note {
+  margin-top: 0.9rem;
+  max-width: 36rem;
+}
+
+.clarity-study__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.3rem;
+}
+
+.clarity-study__actions a {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(247, 244, 238, 0.78);
+  color: #f7f4ee;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .clarity__intro {
+    padding-top: 6.5rem;
+  }
+
+  .clarity-study__copy {
+    padding: 6.5rem 1rem 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clarity-study__copy {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
