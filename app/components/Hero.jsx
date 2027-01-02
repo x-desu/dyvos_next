@@ -1,12 +1,45 @@
 "use client";
-import { motion, useScroll, useTransform } from "motion/react";
-import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { motion, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import Lenis from "@studio-freight/lenis";
+import "./hero.css";
 
-const Hero = ({ onReady }) => {
+const TAKES = [
+  {
+    id: "glide",
+    name: "Glide",
+    src: "/hero-4k/wide-glide.mp4",
+    poster: "/hero-4k/wide-glide.jpg",
+  },
+  {
+    id: "measured",
+    name: "Measured push",
+    src: "/hero-4k/measured-push.mp4",
+    poster: "/hero-4k/measured-push.jpg",
+  },
+  {
+    id: "settle",
+    name: "Slow settle",
+    src: "/hero-4k/slow-settle.mp4",
+    poster: "/hero-4k/slow-settle.jpg",
+  },
+];
+
+const Hero = ({ onReady, active = false }) => {
   const heroRef = useRef(null);
+  const videoRef = useRef(null);
   const scrollY = useRef(0);
+  const readySent = useRef(false);
+  const [takeId, setTakeId] = useState(TAKES[0].id);
+  const [reduced, setReduced] = useState(false);
+  const take = TAKES.find((item) => item.id === takeId) ?? TAKES[0];
+
+  const markReady = () => {
+    if (readySent.current) return;
+    readySent.current = true;
+    onReady?.();
+  };
+
   const scrollToSection = () => {
     document
       .getElementById("target-project")
@@ -17,6 +50,34 @@ const Hero = ({ onReady }) => {
       .getElementById("target-about")
       ?.scrollIntoView({ behavior: "smooth" });
   };
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduced) {
+      video.pause();
+      video.currentTime = 0;
+      markReady();
+      return;
+    }
+    if (!active) {
+      video.pause();
+      video.currentTime = 0;
+      return;
+    }
+    video.currentTime = 0;
+    const play = video.play();
+    if (play) play.catch(() => {});
+  }, [reduced, takeId, active]);
+
   // 1. Set up Lenis smooth scroll
   useEffect(() => {
     const lenis = new Lenis({
@@ -62,7 +123,7 @@ const Hero = ({ onReady }) => {
         y: contentY, // Move content downward on scroll
       }}
     >
-      {/* Parallax Background Image */}
+      {/* Parallax corridor */}
       <motion.div
         className="absolute inset-0 w-full h-full"
         style={{
@@ -70,15 +131,29 @@ const Hero = ({ onReady }) => {
           scale: 1.1, // Compensate for movement
         }}
       >
-        <Image
-          src="/pexelsbg3.jpg"
-          fill
-          alt="Dyvos"
-          priority
-          className="w-full h-full object-cover"
-          onLoad={() => onReady?.()}
-          onError={() => onReady?.()}
-        />
+        <div className="hero-corridor">
+          <img
+            src={take.poster}
+            alt=""
+            onLoad={reduced ? markReady : undefined}
+            onError={reduced ? markReady : undefined}
+          />
+          {reduced ? null : (
+            <video
+              key={take.id}
+              ref={videoRef}
+              poster={take.poster}
+              muted
+              playsInline
+              preload="auto"
+              onLoadedData={markReady}
+              onError={markReady}
+              aria-hidden="true"
+            >
+              <source src={take.src} type="video/mp4" />
+            </video>
+          )}
+        </div>
       </motion.div>
 
       {/* Content */}
@@ -107,6 +182,19 @@ const Hero = ({ onReady }) => {
             MORE ABOUT US
           </button>
         </div>
+      </div>
+
+      <div className="hero-takes" role="group" aria-label="Corridor takes">
+        {TAKES.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={item.id === takeId}
+            onClick={() => setTakeId(item.id)}
+          >
+            {item.name}
+          </button>
+        ))}
       </div>
 
       {/* Dark Overlay */}

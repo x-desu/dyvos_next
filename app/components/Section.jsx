@@ -16,10 +16,13 @@ const Section = () => {
 
   const y = useTransform(scrollYProgress, [0, 1], [-100, 0], { clamp: false });
   const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 1]);
+  const pointerEvents = useTransform(opacity, (value) =>
+    value < 0.05 ? "none" : "auto",
+  );
   return (
     <motion.div
       ref={componentRef}
-      style={{ y, opacity }}
+      style={{ y, opacity, pointerEvents }}
       className="bg-[#1e465f]  p-8 flex flex-col items-center justify-center relative z-20 py-28 h-full"
     >
       <h3 className="font-bold text-black tracking-widest">HELLO THERE</h3>
