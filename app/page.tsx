@@ -41,7 +41,7 @@ export default function Home() {
           onLeft={handleLeft}
         />
       ) : null}
-      <Hero onReady={handleHeroReady} />
+      <Hero onReady={handleHeroReady} active={gone} />
       <Section />
       <Section2 />
       <Section3 />
